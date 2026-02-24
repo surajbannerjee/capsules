@@ -1,0 +1,214 @@
+@import "tailwindcss";
+  
+
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  outline: none;
+  -moz-osx-font-smoothing: grayscale;
+  /* Firefox */
+  -webkit-font-smoothing: antialiased;
+  /* WebKit  */
+}
+:root {
+
+  /* ========== CORE COLORS ========== */
+  --background: #2a2725;      /* Deep Charcoal */
+  --background-alt: #1f1d1b;  /* Darker section */
+  --foreground: #f1ece4;      /* Soft beige text */
+
+  /* ========== PRIMARY PALETTE ========== */
+  --color-primary: #c9b8a6;   /* Warm Sand */
+  --color-secondary: #a38d5d; /* Muted Gold */
+  --color-accent: #8e7551;    /* Earth Brown */
+
+  /* ========== TEXT COLORS ========== */
+  --heading-color: #f1ece4;
+  --text-color: #d8d2c8;
+  --text-muted: #a7a29a;
+
+  /* ========== UI ELEMENTS ========== */
+  --border-color: #3a3532;
+  --card-bg: #242220;
+
+  /* ========== SOFT VARIANTS ========== */
+  --color-primary-10: rgba(201, 184, 166, 0.1);
+  --color-primary-20: rgba(201, 184, 166, 0.2);
+  --color-secondary-20: rgba(163, 141, 93, 0.2);
+
+  /* ========== SYSTEM COLORS ========== */
+  --white-color: #f1ece4;
+  --black-color: #121011;
+
+  /* ========== TYPOGRAPHY ========== */
+  --heading-font: "Host Grotesk", sans-serif;
+  --body-font: "Host Grotesk", sans-serif;
+  --accent-font: "Host Grotesk", sans-serif;
+}
+html,
+body {
+  scroll-padding-top: 10rem;
+}
+::-webkit-scrollbar {
+  width: 5px;
+  height: 3px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 8px rgb(202, 202, 202);
+  border-radius: 100px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 100px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+body {
+  background: var(--background);
+  color: var(--text-color);
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  font-family: var(--heading-font);
+}
+
+/* Lenis Smooth Scroll Styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.underline {
+  text-decoration: underline !important;
+}
+
+button {
+  text-transform: none !important;
+}
+
+.navbar-toggler:focus {
+  outline: 0;
+}
+
+input.form-control:focus {
+  box-shadow: none;
+}
+
+@layer components {
+  .custom-container {
+    @apply max-w-[144rem] w-full 2xl:px-[0rem] px-[2rem] lg:mx-auto;
+  }
+  .sectionPadding {
+    @apply py-[3rem] md:py-[4rem] lg:py-[6rem] 2xl:py-[8rem];
+  }
+  .ButtonFont {
+    font-family: var(--accent-font);
+  }
+}
+
+h1 {
+  font-size: 8rem;
+  line-height: 1.5;
+}
+@media (max-width: 1600px) {
+  h1 {
+    font-size: 7.5rem;
+  }
+}
+@media (max-width: 1440px) {
+  h1 {
+    font-size: 7rem;
+  }
+}
+@media (max-width: 1280px) {
+  h1 {
+    font-size: 6.6rem;
+  }
+}
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 6.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 4.2rem;
+  }
+}
+
+h2 {
+  font-size: 5.5rem;
+  line-height: 1.3;
+}
+@media (max-width: 1600px) {
+  h2 {
+    font-size: 5rem;
+  }
+}
+@media (max-width: 1440px) {
+  h2 {
+    font-size: 4.8rem;
+  }
+}
+@media (max-width: 1280px) {
+  h2 {
+    font-size: 4.5rem;
+  }
+}
+@media (max-width: 1024px) {
+  h2 {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  h2 {
+    font-size: 3.2rem;
+  }
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font);
+  /* color: var(--heading-color); */
+}
+.blend-text {
+  color: white;
+  mix-blend-mode: difference;
+}
