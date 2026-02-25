@@ -14,7 +14,7 @@
 :root {
 
   /* ========== CORE COLORS ========== */
-  --background: #2a2725;      /* Deep Charcoal */
+  --background: #181717;      /* Deep Charcoal */
   --background-alt: #1f1d1b;  /* Darker section */
   --foreground: #f1ece4;      /* Soft beige text */
 
@@ -50,29 +50,17 @@ html,
 body {
   scroll-padding-top: 10rem;
 }
+
+/* Scroll lock — applied during intro loader and banner reveal animation */
+html.scroll-locked,
+html.scroll-locked body {
+  overflow: hidden !important;
+  height: 100% !important;
+}
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 3px;
+  display: none;
 }
 
-/* Track */
-::-webkit-scrollbar-track {
-  box-shadow: inset 0 0 8px rgb(202, 202, 202);
-  border-radius: 100px;
-  transition: all 0.3s ease-in-out;
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
-  border-radius: 100px;
-  transition: all 0.3s ease-in-out;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-secondary);
-}
 body {
   background: var(--background);
   color: var(--text-color);

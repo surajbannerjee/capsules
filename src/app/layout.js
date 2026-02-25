@@ -1,5 +1,6 @@
 import { Host_Grotesk } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const hostGrotesk = Host_Grotesk({
   variable: "--font-host-grotesk",
@@ -13,9 +14,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="lenis">
-      <body className={`${hostGrotesk.variable} antialiased `}>
-        {children}
+    <html lang="en">
+      <body className={`${hostGrotesk.variable} antialiased`}>
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

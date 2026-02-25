@@ -11,56 +11,94 @@ export default function IntroLoader({ onFinish, onFillComplete }) {
   const lettersRef = useRef([]);
 
   useEffect(() => {
-  const tl = gsap.timeline({
-    defaults: { ease: "power3.out" }, // global smooth ease
-    onComplete: () => {
-      if (onFinish) onFinish();
-    },
-  });
+    const tl = gsap.timeline({
+      defaults: { ease: "power3.out" }, // global smooth ease
+      onComplete: () => {
+        if (onFinish) onFinish();
+      },
+    });
 
-  // 1️⃣ Letters slide in
-  tl.fromTo(
-    lettersRef.current,
-    { x: 120, opacity: 0 },
-    {
-      x: 0,
-      opacity: 1,
-      duration: 0.9,
-      stagger: 0.06,
-      ease: "power4.out",
-    }
-  );
+    // 1️⃣ Letters slide in
+    tl.fromTo(
+      lettersRef.current,
+      { x: 120, opacity: 0 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 0.9,
+        stagger: 0.1,
+        ease: "power4.out",
+      }
+    );
 
-  // 2️⃣ Fill animation (Left → Right)
-  tl.fromTo(
-    fillRef.current,
-    { width: "0%" },
-    {
-      width: "100%",
-      duration: 1.1,
-      ease: "power2.inOut",
-    },
-    "+=0.6"
-  );
+    // 2️⃣ Fill animation (Left → Right)
+    tl.fromTo(
+      fillRef.current,
+      { width: "0%", scale: 1 },
+      {
+        width: "100%",
+        scale: 1,
+        duration: 1,
+        stagger: 0.2,
+        ease: "power2.out",
+      },
+      "+=0.2"
+    );
 
-  // 3️⃣ Scale explosion smoother
-  tl.to(fillRef.current, {
-    scale: 8,
-    duration: 0.6,
-    ease: "expo.inOut",
-    onStart: () => {
-      if (onFillComplete) onFillComplete();
-    },
-  });
+    // 3️⃣ Letters slide out when filled
+    tl.to(
+      lettersRef.current,
+      {
+        x: 70,
+        opacity: 0,
+        duration: 0.2,
+        stagger: {
+          each: 0.05,
+          from: "end",
+        },
+        ease: "power2.out",
+        onComplete: () => {
+          if (onFillComplete) onFillComplete();
+        }
 
-  // 4️⃣ Fade loader smoothly
-  tl.to(loaderRef.current, {
-    opacity: 0,
-    duration: 0.4,
-    ease: "power2.out",
-  }, "-=0.2");
+      },
 
-}, [onFinish]);
+    );
+    tl.to(
+      fillRef.current,
+      {
+        duration: 0.3,
+        ease: "power2.out",
+        background: "transparent",
+      },
+    );
+    tl.to(
+      capsuleRef.current,
+      {
+        duration: 0,
+        scale: 1,
+        stagger: 1,
+      },
+      {
+        scale: 5,
+        background: "transparent",
+        duration: 0.2,
+        ease: "power2.out",
+      },
+    );
+
+    // 4️⃣ Fade loader
+
+
+    // tl.to(loaderRef.current, {
+    //   duration: 0.2,
+    //   ease: "power2.out",
+    // onComplete: () => {
+    //       if (onFillComplete) onFillComplete();
+    //     }
+    // }, "+=1");
+
+  }, [onFinish]);
 
   const text = "Capsules";
 
@@ -71,7 +109,7 @@ export default function IntroLoader({ onFinish, onFillComplete }) {
     >
       <div
         ref={capsuleRef}
-        className="relative w-[30rem] md:w-[40rem] h-[10rem] md:h-[15rem] rounded-full bg-[var(--card-bg)] overflow-hidden flex items-center justify-center p-8"
+        className="relative w-[20rem] md:w-[30rem] h-[5rem] md:h-[10rem] rounded-full bg-[var(--card-bg)] overflow-hidden flex items-center justify-center p-8"
       >
         {/* White fill */}
         <div
@@ -82,7 +120,7 @@ export default function IntroLoader({ onFinish, onFillComplete }) {
         {/* Text */}
         <span
           ref={textRef}
-          className="relative text-[4rem] md:text-[6rem] font-medium text-[white] blend-text flex overflow-hidden"
+          className="relative text-[2rem] md:text-[4rem] font-medium text-[white] blend-text flex overflow-hidden"
         >
           {text.split("").map((char, index) => (
             <span
