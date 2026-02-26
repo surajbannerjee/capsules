@@ -128,7 +128,7 @@ const MenuBar = () => {
 
             tl.to(imageBox, {
                 width: isDesktop ? "40%" : "100%",
-                height: isDesktop ? "100%" : "250px",
+                height: isDesktop ? "calc(100vh - 100px)" : "250px",
                 opacity: 1,
                 duration: 1,
                 ease: "expo.out"
@@ -176,7 +176,7 @@ const MenuBar = () => {
 
             tl.to(imageBox, {
                 width: isDesktop ? "0%" : "100%",
-                height: isDesktop ? "100%" : "0px",
+                height: isDesktop ? "calc(100vh - 80px)" : "0px",
                 opacity: 0,
                 duration: 0.7,
                 ease: "expo.in"
@@ -291,27 +291,27 @@ const MenuBar = () => {
             <div
                 ref={overlayRef}
                 data-lenis-prevent
-                className="fixed bg-[var(--card-bg)] z-[1000] overflow-y-auto overflow-x-hidden p-6 md:p-10"
+                className="fixed bg-[var(--card-bg)] z-[1000] p-6 md:p-10 md:overflow-y-hidden overflow-y-auto overflow-x-hidden"
                 style={{
                     top: "auto",
                     right: "auto"
                 }}
             >
-                <div className="flex w-full md:flex-row flex-col justify-between items-start md:h-full gap-10 md:gap-0">
+                <div className="flex w-full md:flex-row flex-col justify-between items-start gap-10 md:gap-0">
                     {/* Left Section: Nav Links */}
-                    <div className="w-full md:w-[55%] flex flex-col justify-between md:h-full px-0 md:px-5">
+                    <div className="w-full md:w-[55%] flex flex-col justify-between px-0 md:px-5 overflow-y-auto overflow-x-hidden">
                         <nav className="flex flex-col gap-4">
                             {navItems.map((item, idx) => (
                                 <a
                                     key={idx}
                                     href={item.href}
                                     ref={el => linksRef.current[idx] = el}
-                                    className="group flex items-center gap-4 text-[clamp(2rem,6vw,5rem)] font-bold text-[var(--foreground)] hover:text-[var(--color-primary)] transition-all duration-500 leading-tight"
+                                    className="group flex items-center justify-between w-full text-[clamp(2rem,5.5vw,4.5rem)] font-bold text-[var(--foreground)] hover:text-[var(--color-primary)] transition-all duration-500 leading-tight"
                                 >
-                                    <span className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-500 text-[1.5rem]">
-                                        <Icon icon="ph:arrow-right-bold" />
-                                    </span>
                                     {item.label}
+                                    <span className="opacity-0 translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-[1.5rem] md:text-[3rem]">
+                                        <Icon icon="game-icons:polar-star" />
+                                    </span>
                                 </a>
                             ))}
                         </nav>
@@ -335,7 +335,7 @@ const MenuBar = () => {
                     {/* Right Section: Expanding Image */}
                     <div
                         ref={imageBoxRef}
-                        className="relative overflow-hidden w-full md:w-[40%] rounded-[2rem] md:rounded-[3rem]"
+                        className="relative overflow-hidden w-full md:w-[40%] rounded-[2rem] md:rounded-[3rem] md:sticky md:top-5"
                     >
                         {/* text slide */}
                         <div className="absolute inset-0 z-10 overflow-hidden bg-black/20 flex items-center">
