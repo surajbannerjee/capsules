@@ -64,14 +64,14 @@ const Header = () => {
         >
             {/* Logo */}
             <div className="pointer-events-auto">
-                <a href="#" className="text-[2.4rem] font-bold text-[var(--foreground)] tracking-tight">
+                <a href="#" className="md:text-[2.4rem] text-[1.4rem] font-bold text-[var(--foreground)] tracking-tight">
                     Capsules<span className="text-[var(--color-secondary)]">.</span>
                 </a>
             </div>
 
             {/* Button */}
             <div className="pointer-events-auto">
-                <button className="group flex items-center gap-3 bg-[var(--foreground)] text-[var(--background)] px-8 py-3 rounded-full font-semibold text-[1.4rem] hover:bg-[var(--color-primary)] transition-colors duration-300">
+                <button className="group flex items-center gap-3 bg-[var(--foreground)] text-[var(--background)] px-3 py-3 rounded-full font-semibold md:text-[1.4rem] text-[1rem] hover:bg-[var(--color-primary)] transition-colors duration-300">
                     <span>Reserve Now</span>
                     <div className="bg-[var(--background)] text-[white] rounded-full p-1 group-hover:rotate-45 transition-transform duration-300">
                         <Icon icon="solar:arrow-right-up-linear" width="18" height="18" />

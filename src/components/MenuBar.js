@@ -13,7 +13,7 @@ const MenuBar = () => {
     const overlayRef = useRef(null);
     const linksRef = useRef([]);
     const imageBoxRef = useRef(null);
-
+    const textSlideRef = useRef(null);
     const toggleMenu = () => {
         setOpen(!open);
     };
@@ -44,7 +44,7 @@ const MenuBar = () => {
         });
 
         gsap.set(links, { y: 50, opacity: 0 });
-        gsap.set(imageBox, { width: "0%", opacity: 0 });
+        gsap.set(imageBox, { width: "0%", height: "0%", opacity: 0 });
 
         const handleIntroDone = () => {
             const tl = gsap.timeline({ delay: 0.8 });
@@ -104,6 +104,9 @@ const MenuBar = () => {
         const overlay = overlayRef.current;
         const links = linksRef.current;
         const imageBox = imageBoxRef.current;
+        const textSlide = imageBox?.querySelector("h1");
+
+        const isDesktop = window.innerWidth >= 768;
 
         if (open) {
             const tl = gsap.timeline();
@@ -118,10 +121,18 @@ const MenuBar = () => {
                 width: "calc(100% - 20px)",
                 height: "calc(100% - 20px)",
                 bottom: "10px",
-                borderRadius: "50px",
+                borderRadius: isDesktop ? "50px" : "30px",
                 duration: 1.2,
                 ease: "expo.inOut"
             });
+
+            tl.to(imageBox, {
+                width: isDesktop ? "40%" : "100%",
+                height: isDesktop ? "100%" : "250px",
+                opacity: 1,
+                duration: 1,
+                ease: "expo.out"
+            }, "-=0.8");
 
             tl.to(links, {
                 y: 0,
@@ -131,33 +142,46 @@ const MenuBar = () => {
                 ease: "power4.out"
             }, "-=0.6");
 
-            tl.to(imageBox, {
-                width: "40%",
-                opacity: 1,
-                duration: 1,
-                ease: "expo.out"
-            }, "-=0.8");
+            if (textSlide) {
+                tl.fromTo(textSlide, {
+                    y: 50,
+                    opacity: 0
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: "power3.out"
+                }, "-=0.4");
+            }
 
         } else {
             const tl = gsap.timeline();
 
-            // 1. First, animate the content out
+            if (textSlide) {
+                tl.to(textSlide, {
+                    y: -30,
+                    opacity: 0,
+                    duration: 0.4,
+                    ease: "power2.in"
+                });
+            }
+
             tl.to(links, {
                 y: 30,
                 opacity: 0,
                 stagger: 0.05,
                 duration: 0.5,
                 ease: "power2.in"
-            });
+            }, textSlide ? "<" : null);
 
             tl.to(imageBox, {
-                width: "0%",
+                width: isDesktop ? "0%" : "100%",
+                height: isDesktop ? "100%" : "0px",
                 opacity: 0,
                 duration: 0.7,
                 ease: "expo.in"
             }, "<");
 
-            // 2. Shrink overlay back to button
             tl.to(overlay, {
                 width: "150px",
                 height: "66px",
@@ -174,6 +198,39 @@ const MenuBar = () => {
                 }
             }, "-=0.2");
         }
+
+        const slider = textSlideRef.current;
+        if (!slider) return;
+
+        const totalWidth = slider.scrollWidth / 2;
+
+        gsap.set(slider, { x: 0 });
+
+        gsap.to(slider, {
+            x: -totalWidth,
+            duration: 25,
+            ease: "linear",
+            repeat: -1,
+            modifiers: {
+                x: (x) => {
+                    const value = parseFloat(x);
+                    return `${value % totalWidth}px`;
+                }
+            }
+        });
+
+    }, [open]);
+
+    // Prevent body scroll when menu is open
+    useEffect(() => {
+        if (open) {
+            document.documentElement.classList.add("scroll-locked");
+        } else {
+            document.documentElement.classList.remove("scroll-locked");
+        }
+        return () => {
+            document.documentElement.classList.remove("scroll-locked");
+        };
     }, [open]);
 
     const navItems = [
@@ -183,6 +240,14 @@ const MenuBar = () => {
         { label: "Why Capsules®", href: "#" },
         { label: "Activities", href: "#" },
         { label: "Feedback", href: "#" },
+    ];
+
+
+    const sliderItems = [
+        { label: "Luxury Living", href: "#" },
+        { label: "Modern Capsules", href: "#" },
+        { label: "Nature Experience", href: "#" },
+        { label: "Premium Comfort", href: "#" },
     ];
 
     return (
@@ -225,31 +290,34 @@ const MenuBar = () => {
             {/* GSAP Managed Capsule Menu Overlay */}
             <div
                 ref={overlayRef}
-                className="fixed bg-[var(--card-bg)] z-[1000] overflow-hidden p-8"
+                data-lenis-prevent
+                className="fixed bg-[var(--card-bg)] z-[1000] overflow-y-auto overflow-x-hidden p-6 md:p-10"
                 style={{
-                    // Prevent standard inset-0 so we can animate dimensions
                     top: "auto",
                     right: "auto"
                 }}
             >
-                <div className="flex h-full w-full">
+                <div className="flex w-full md:flex-row flex-col justify-between items-start md:h-full gap-10 md:gap-0">
                     {/* Left Section: Nav Links */}
-                    <div className="flex-1 flex flex-col justify-center px-10">
-                        <nav className="space-y-4">
+                    <div className="w-full md:w-[55%] flex flex-col justify-between md:h-full px-0 md:px-5">
+                        <nav className="flex flex-col gap-4">
                             {navItems.map((item, idx) => (
                                 <a
                                     key={idx}
                                     href={item.href}
                                     ref={el => linksRef.current[idx] = el}
-                                    className="block text-[clamp(2rem,3vw,4rem)] font-bold text-[var(--foreground)] hover:text-[var(--color-primary)] transition-colors leading-[1.1] "
+                                    className="group flex items-center gap-4 text-[clamp(2rem,6vw,5rem)] font-bold text-[var(--foreground)] hover:text-[var(--color-primary)] transition-all duration-500 leading-tight"
                                 >
+                                    <span className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-500 text-[1.5rem]">
+                                        <Icon icon="ph:arrow-right-bold" />
+                                    </span>
                                     {item.label}
                                 </a>
                             ))}
                         </nav>
 
-                        {/* Social / Footer in Menu */}
-                        <div className="mt-20 flex gap-8 items-center border-t border-white/10 pt-10">
+                        {/* Social / Footer in Menu - DESKTOP ONLY */}
+                        <div className="hidden md:flex md:mt-20  flex-col sm:flex-row gap-8 items-start sm:items-center pt-10 border-t border-white/10">
                             <div className="flex gap-4">
                                 <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all cursor-pointer">
                                     <Icon icon="line-md:linkedin" />
@@ -258,7 +326,7 @@ const MenuBar = () => {
                                     <Icon icon="line-md:instagram" />
                                 </div>
                             </div>
-                            <p className="text-white/40 text-sm max-w-[250px]">
+                            <p className="text-white/40 text-xs md:text-sm max-w-[250px]">
                                 This website is just the concept work done by—Moyra to showcase our capabilities.
                             </p>
                         </div>
@@ -267,14 +335,51 @@ const MenuBar = () => {
                     {/* Right Section: Expanding Image */}
                     <div
                         ref={imageBoxRef}
-                        className="h-full relative overflow-hidden"
+                        className="relative overflow-hidden w-full md:w-[40%] rounded-[2rem] md:rounded-[3rem]"
                     >
+                        {/* text slide */}
+                        <div className="absolute inset-0 z-10 overflow-hidden bg-black/20 flex items-center">
+                            <div className="sliderWrapper whitespace-nowrap flex" ref={textSlideRef}>
+                                {[...sliderItems, ...sliderItems].map((item, i) => (
+                                    <a
+                                        key={i}
+                                        href={item.href}
+                                        className="mx-8 text-[clamp(2.5rem,6vw,8rem)] font-bold text-white hover:text-[var(--color-primary)] transition-colors duration-300"
+                                    >
+                                        {item.label}
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                        <video
+                            src="https://delicate-shortbread-43bb46.netlify.app/videos/smoke_final.mp4"
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            className='absolute inset-0 w-full h-full object-cover z-[1] mix-blend-hard-light opacity-80'
+                        />
                         <Image
-                            src={BACKGROUND2}
+                            src="https://delicate-shortbread-43bb46.netlify.app/Images/background2.webp"
                             alt="menu visual"
                             fill
-                            className="object-cover p-5 rounded-[5rem]"
+                            className="object-cover h-full w-full"
                         />
+                    </div>
+
+                    {/* Social / Footer in Menu - MOBILE ONLY */}
+                    <div className="flex w-full md:hidden mt-0 pb-15 flex-col gap-6 px-2 pt-5 border-t border-white/10">
+                        <div className="flex gap-4">
+                            <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all cursor-pointer">
+                                <Icon icon="line-md:linkedin" />
+                            </div>
+                            <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all cursor-pointer">
+                                <Icon icon="line-md:instagram" />
+                            </div>
+                        </div>
+                        <p className="text-white/40 text-xs max-w-[250px]">
+                            This website is just the concept work done by—Moyra to showcase our capabilities.
+                        </p>
                     </div>
                 </div>
 

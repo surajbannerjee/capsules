@@ -45,7 +45,7 @@ const Banner = forwardRef(({ imageRef }, ref) => {
         {/* Container for media that will zoom */}
         <div ref={imageRef} className="absolute inset-0 w-full h-full">
           <video
-            src={SMOKE}
+            src="https://delicate-shortbread-43bb46.netlify.app/videos/smoke_final.mp4"
             autoPlay
             loop
             muted
@@ -53,7 +53,7 @@ const Banner = forwardRef(({ imageRef }, ref) => {
             className='absolute inset-0 w-full h-full object-cover z-[1] mix-blend-hard-light opacity-80'
           />
           <Image
-            src={BACKGROUND1}
+            src="https://delicate-shortbread-43bb46.netlify.app/Images/background1.webp"
             alt="banner"
             fill
             priority
