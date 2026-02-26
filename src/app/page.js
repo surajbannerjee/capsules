@@ -44,6 +44,8 @@ export default function Home() {
     const tl = gsap.timeline({
       onComplete: () => {
         document.documentElement.classList.remove("scroll-locked");
+        // Notify header that the intro is done
+        window.dispatchEvent(new CustomEvent("intro-complete"));
       },
     });
 
@@ -89,14 +91,13 @@ export default function Home() {
         ref={capsuleBgRef}
         className="Capsulebg overflow-hidden"
         style={{
-          // Initial SSR fallback — overridden on client via useEffect
           clipPath: "inset(33% round 800px)",
           willChange: "clip-path",
         }}
       >
         <Banner imageRef={imageRef} />
       </div>
-      <div className="h-[100dvh] w-full bg-white"></div>
+      <div className="h-[100dvh] w-full"></div>
     </>
   );
 }
