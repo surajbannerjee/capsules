@@ -3,6 +3,10 @@ import { useState, useRef, useEffect } from "react";
 import gsap from "gsap";
 import IntroLoader from "@/components/IntroLoader";
 import Banner from "@/PageComponets/HomePage/HeroSection/Banner";
+import AboutSection from "@/PageComponets/HomePage/AboutSection";
+import DiscoverSection from "@/PageComponets/HomePage/HeroSection/DiscoverSection";
+import CapsuleModelsSection from "@/PageComponets/HomePage/CapsuleModelsSection";
+import ShowcaseSection from "@/PageComponets/HomePage/ShowcaseSection";
 
 // Returns the right initial clip-path based on screen size
 function getResponsiveClipPath() {
@@ -97,7 +101,10 @@ export default function Home() {
       >
         <Banner imageRef={imageRef} />
       </div>
-      <div className="h-[100dvh] w-full"></div>
+      <AboutSection />
+      <DiscoverSection />
+      <CapsuleModelsSection />
+      <ShowcaseSection />
     </>
   );
 }

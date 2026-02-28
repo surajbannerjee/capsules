@@ -41,7 +41,7 @@ const Banner = forwardRef(({ imageRef }, ref) => {
 
   return (
     <div className='banner-section h-[100dvh] w-full p-3'>
-      <div className='h-full w-full lg:rounded-[5rem] md:rounded-[3rem] rounded-[2rem] flex justify-center items-center relative overflow-hidden'>
+      <div className='h-full w-full lg:rounded-[5rem] md:rounded-[3rem] rounded-[2rem] lg:px-10 md:px-7 px-2 pb-7 flex justify-center items-end relative overflow-hidden after:content-[""] after:absolute after:inset-0 after:bg-linear-to-t after:from-black/50 after:to-transparent after:z-0'>
         {/* Container for media that will zoom */}
         <div ref={imageRef} className="absolute inset-0 w-full h-full">
           <video
@@ -57,10 +57,22 @@ const Banner = forwardRef(({ imageRef }, ref) => {
             alt="banner"
             fill
             priority
+            loading="eager"
             className='absolute inset-0 object-cover'
           />
         </div>
-        <h1 className='relative z-10 text-white'>My Banner</h1>
+        <div className='relative z-10 flex md:flex-row flex-col justify-between items-center gap-5 w-full'>
+          <div className='max-w-[35rem] w-full'>
+            <h4 className='text-white font-bold'>Closer to <br className='md:block hidden' />
+              Nature—Closer
+              to Yourself</h4>
+          </div>
+          <div className='max-w-[25rem] w-full'>
+            <p className='text-white font-medium'>Spend unforgettable and remarkable time
+              in the Californian desert with—Capsules.</p>
+          </div>
+
+        </div>
       </div>
     </div>
   )
