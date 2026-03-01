@@ -2,6 +2,7 @@
 import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import SectionHeader from '@/components/Common/SectionHeader'
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,89 +18,50 @@ const DiscoverSection = () => {
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: sectionRef.current,
-                start: "top 40%",
-                end: "bottom 50%",
+                start: "top 80%",
                 toggleActions: "play none none reverse",
-                markers: true,
             }
         });
 
-        // Badge reveal
+        // 1. Badge reveal
         tl.fromTo(badgeRef.current,
-            {
-                opacity: 0,
-                x: -20
-
-            },
-            {
-                opacity: 1,
-                x: 0,
-                duration: 0.8,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: badgeRef.current,
-                    start: "top 80%",
-                    end: "bottom 20%",
-                    toggleActions: "play none none reverse",
-
-                }
-
-            }
+            { opacity: 0, x: -20 },
+            { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }
         );
 
-        // Title reveal (masking effect)
+        // 2. Title Lines reveal
         const titleLines = titleRef.current.querySelectorAll('span');
         tl.to(titleLines,
-            {
-                y: "0%",
-                duration: 1.2,
-                stagger: 0.1,
-                ease: "power4.out",
-                markers: true,
-            },
+            { y: "0%", duration: 1.2, stagger: 0.1, ease: "power4.out" },
             "-=0.6"
         );
 
-        // Content area (Description and Tags)
-        const revealContent = gsap.timeline({
-            scrollTrigger: {
-                trigger: descRef.current,
-                start: "top 80%",
-                toggleActions: "play none none reverse",
-                // markers: true,
-            }
-        });
-
-        revealContent.fromTo(descRef.current,
+        // 3. Description
+        tl.fromTo(descRef.current,
             { opacity: 0, y: 30 },
-            { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
-        )
-            .fromTo(tagsHeaderRef.current,
-                { opacity: 0, y: 20 },
-                { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-                "-=0.7"
-            )
-            .fromTo(tagsRef.current.children,
-                {
-                    opacity: 0,
-                    y: -150,
-                    rotation: () => Math.random() * 20 - 10 // Slight random tilt
-                },
-                {
-                    opacity: 1,
-                    y: 0,
-                    rotation: 0,
-                    duration: 1.2,
-                    stagger: 0.1,
-                    ease: "bounce.out"
-                },
-                "-=0.5"
-            );
+            { opacity: 1, y: 0, duration: 1, ease: "power3.out" },
+            "-=1"
+        );
+
+        // 4. Tags Header
+        tl.fromTo(tagsHeaderRef.current,
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+            "-=0.8"
+        );
+
+        // 5. Tags
+        tl.fromTo(tagsRef.current.children,
+            { opacity: 0, y: 50 },
+            { opacity: 1, y: 0, duration: 0.8, stagger: 0.05, ease: "power3.out" },
+            "-=0.6"
+        );
 
         return () => {
             ScrollTrigger.getAll().forEach(t => t.kill());
         };
     }, []);
+
 
     const tags = ["Sustainable", "Nature—Care", "Smart", "Privacy", "Spacious", "Glassed-in"];
 
@@ -107,25 +69,14 @@ const DiscoverSection = () => {
         <section ref={sectionRef} className='discoverSection sectionPadding bg-[#181717] min-h-screen flex flex-col justify-center overflow-hidden'>
             <div className='custom-container'>
 
-                {/* Badge */}
-                <div ref={badgeRef} className="md:mb-10 mb-5">
-                    <span className="text-white/40 text-[clamp(0.7rem,1vw,1.2rem)] font-medium tracking-widest uppercase border border-white/10 px-4 py-2 rounded-full">
-                        <span className="text-white/80">Discover</span> available Capsules®
-                    </span>
-                </div>
-
-                {/* Main Heading */}
-                <div className='md:mb-20 mb-10'>
-                    <div ref={titleRef} className='text-white font-medium tracking-normal leading-[0.9] text-[clamp(3.5rem,11vw,14rem)]'>
-                        <div className="overflow-hidden inline-block w-full">
-                            <span className="inline-block translate-y-full">Choose the one</span>
-                        </div>
-                        <br />
-                        <div className="overflow-hidden inline-block w-full">
-                            <span className="inline-block translate-y-full">you like best</span>
-                        </div>
-                    </div>
-                </div>
+                <SectionHeader
+                    badgeRef={badgeRef}
+                    titleRef={titleRef}
+                    badgePrefix="Discover"
+                    badgeText="available Capsules®"
+                    titleLine1="Choose the one"
+                    titleLine2="you like best"
+                />
 
                 {/* Bottom Content Area */}
                 <div className='grid grid-cols-1 lg:grid-cols-2 md:gap-16 gap-10 items-start'>

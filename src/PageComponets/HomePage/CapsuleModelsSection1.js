@@ -28,7 +28,7 @@ const CapsuleModelsSection = () => {
 
             gsap.set(".stage-container-3", { zIndex: 40 });
 
-            gsap.set(".background-one img, .background-two img, .background-three img", { scale: 1.3 });
+            gsap.set(".background-one img, .background-two img, .background-three img", { scale: 1.05 });
 
             // Initial state for background-one (the center one)
             gsap.set(".background-one", {

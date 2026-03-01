@@ -50,6 +50,8 @@ export default function Home() {
         document.documentElement.classList.remove("scroll-locked");
         // Notify header that the intro is done
         window.dispatchEvent(new CustomEvent("intro-complete"));
+        // Re-calculate ScrollTrigger positions after layout-shifting intro
+        gsap.delayedCall(0.2, () => ScrollTrigger.refresh());
       },
     });
 

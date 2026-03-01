@@ -44,10 +44,10 @@ const MenuBar = () => {
         });
 
         gsap.set(links, { y: 50, opacity: 0 });
-        gsap.set(imageBox, { width: "0%", height: "0%", opacity: 0 });
+        gsap.set(imageBox, { width: "0%", height: "0%", opacity: 0, scale: 0.95, y: 30 });
 
         const handleIntroDone = () => {
-            const tl = gsap.timeline({ delay: 0.8 });
+            const tl = gsap.timeline({ delay: 0 });
 
             // 1. Slide button up
             tl.to(btn, {
@@ -128,19 +128,21 @@ const MenuBar = () => {
 
             tl.to(imageBox, {
                 width: isDesktop ? "40%" : "100%",
-                height: isDesktop ? "calc(100vh - 100px)" : "250px",
+                height: isDesktop ? "90vh" : "320px",
                 opacity: 1,
-                duration: 1,
+                scale: 1,
+                y: 0,
+                duration: 1.4,
                 ease: "expo.out"
-            }, "-=0.8");
+            }, "-=0.6");
 
             tl.to(links, {
                 y: 0,
                 opacity: 1,
-                stagger: 0.1,
-                duration: 0.8,
+                stagger: 0.08,
+                duration: 1,
                 ease: "power4.out"
-            }, "-=0.6");
+            }, "-=1");
 
             if (textSlide) {
                 tl.fromTo(textSlide, {
@@ -176,7 +178,7 @@ const MenuBar = () => {
 
             tl.to(imageBox, {
                 width: isDesktop ? "0%" : "100%",
-                height: isDesktop ? "calc(100vh - 80px)" : "0px",
+                height: isDesktop ? "calc(90vh - 80px)" : "0px",
                 opacity: 0,
                 duration: 0.7,
                 ease: "expo.in"
@@ -208,7 +210,7 @@ const MenuBar = () => {
 
         gsap.to(slider, {
             x: -totalWidth,
-            duration: 25,
+            duration: 15,
             ease: "linear",
             repeat: -1,
             modifiers: {
@@ -291,7 +293,7 @@ const MenuBar = () => {
             <div
                 ref={overlayRef}
                 data-lenis-prevent
-                className="fixed bg-[var(--card-bg)] z-[1000] p-6 md:p-10 md:overflow-y-hidden overflow-y-auto overflow-x-hidden"
+                className="fixed bg-[var(--card-bg)] z-[1000] p-6 md:p-10 "
                 style={{
                     top: "auto",
                     right: "auto"
@@ -306,7 +308,7 @@ const MenuBar = () => {
                                     key={idx}
                                     href={item.href}
                                     ref={el => linksRef.current[idx] = el}
-                                    className="group flex items-center justify-between w-full text-[clamp(2rem,5.5vw,4.5rem)] font-bold text-[var(--foreground)] hover:text-[var(--color-primary)] transition-all duration-500 leading-tight"
+                                    className="group flex items-center justify-between w-full text-[clamp(1.6rem,3vw,3.5rem)] font-bold text-[var(--white-color)] hover:text-[var(--color-primary)] transition-all duration-500 leading-tight"
                                 >
                                     {item.label}
                                     <span className="opacity-0 translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-[1.5rem] md:text-[3rem]">
@@ -317,7 +319,7 @@ const MenuBar = () => {
                         </nav>
 
                         {/* Social / Footer in Menu - DESKTOP ONLY */}
-                        <div className="hidden md:flex md:mt-20  flex-col sm:flex-row gap-8 items-start sm:items-center pt-10 border-t border-white/10">
+                        <div className="hidden md:flex md:mt-12 flex-col sm:flex-row gap-8 items-start sm:items-center pt-8 border-t border-white/10">
                             <div className="flex gap-4">
                                 <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all cursor-pointer">
                                     <Icon icon="line-md:linkedin" />
@@ -335,7 +337,7 @@ const MenuBar = () => {
                     {/* Right Section: Expanding Image */}
                     <div
                         ref={imageBoxRef}
-                        className="relative overflow-hidden w-full md:w-[40%] rounded-[2rem] md:rounded-[3rem] md:sticky md:top-5"
+                        className="relative overflow-hidden w-full md:w-[40%] rounded-[2rem] md:rounded-[3rem] md:sticky md:top-0 self-center md:self-auto"
                     >
                         {/* text slide */}
                         <div className="absolute inset-0 z-10 overflow-hidden bg-black/20 flex items-center">

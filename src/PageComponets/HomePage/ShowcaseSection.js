@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image from 'next/image'
+import SectionHeader from '@/components/Common/SectionHeader'
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,6 +44,9 @@ const ShowcaseSection = () => {
   const sectionRef = useRef(null);
   const triggerRef = useRef(null);
   const headingRef = useRef(null);
+  const badgeRef = useRef(null);
+  const titleRef = useRef(null);
+  const descRef = useRef(null);
   const progressRef = useRef(null);
 
   useEffect(() => {
@@ -50,29 +54,29 @@ const ShowcaseSection = () => {
       const projectCount = projects.length;
 
       // 1. Entrance Heading Animation
-      gsap.from(".reveal-text", {
-        y: 100,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.2,
-        ease: "power4.out",
+      const tl = gsap.timeline({
         scrollTrigger: {
           trigger: headingRef.current,
           start: "top 80%",
         }
       });
 
+      tl.fromTo(badgeRef.current, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.8 });
+      const titleLines = titleRef.current.querySelectorAll('span');
+      tl.to(titleLines, { y: "0%", duration: 1.2, stagger: 0.1, ease: "power4.out" }, "-=0.4");
+      tl.fromTo(descRef.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8 }, "-=0.8");
+
       // 2. Horizontal Scroll Logic
       const horizontalAnim = gsap.to(".project-item", {
-        xPercent: -100 * (projectCount - 1),
+        xPercent: -110 * (projectCount - 1),
         ease: "none",
         scrollTrigger: {
           trigger: triggerRef.current,
           pin: true,
-          scrub: 1,
+          scrub: 1.5,
           anticipatePin: 1,
           // end: () => `+=${triggerRef.current.offsetWidth * (projectCount - 1)}`,
-          end: "+=3000", // Fixed length for better control
+          end: "+=5000", // Fixed length for better control
           onUpdate: (self) => {
             // Update progress bar
             gsap.set(progressRef.current, { scaleX: self.progress });
@@ -83,9 +87,9 @@ const ShowcaseSection = () => {
       // 3. Parallax effect for "images" moving within cards
       gsap.utils.toArray(".project-img-inner").forEach((img) => {
         gsap.fromTo(img,
-          { x: "-10%" },
+          { x: "-15%" },
           {
-            x: "10%",
+            x: "15%",
             ease: "none",
             scrollTrigger: {
               trigger: img,
@@ -100,7 +104,7 @@ const ShowcaseSection = () => {
       gsap.utils.toArray(".project-info").forEach((info) => {
         gsap.from(info, {
           opacity: 0,
-          y: 30,
+          y: 80,
           duration: 0.8,
           scrollTrigger: {
             trigger: info,
@@ -121,19 +125,16 @@ const ShowcaseSection = () => {
       {/* Heading Section */}
       <div className="h-screen flex flex-col justify-center px-10 md:px-20 border-b border-[#3a3532]/30">
         <div ref={headingRef} className="max-w-6xl">
-          <div className="overflow-hidden">
-            <span className="reveal-text text-sm uppercase tracking-[0.4em] text-[#c9b8a6] mb-6 block">Our Creative Vision</span>
-          </div>
-          <div className="overflow-hidden">
-            <h2 className="reveal-text text-[clamp(4rem,12vw,14rem)] font-bold leading-[0.85] tracking-tighter uppercase mb-4 italic">
-              The <br /> Showcase
-            </h2>
-          </div>
-          <div className="overflow-hidden max-w-2xl mt-8">
-            <p className="reveal-text text-lg md:text-xl text-[#a7a29a] font-light leading-relaxed">
-              A curated selection of our most innovative architectural capsules, blending form, function, and futuristic living.
-            </p>
-          </div>
+          <SectionHeader
+            badgeRef={badgeRef}
+            titleRef={titleRef}
+            descRef={descRef}
+            badgePrefix="Creative"
+            badgeText="Vision"
+            titleLine1="The"
+            titleLine2="Showcase"
+            description="A curated selection of our most innovative architectural capsules, blending form, function, and futuristic living."
+          />
         </div>
       </div>
 
@@ -141,7 +142,7 @@ const ShowcaseSection = () => {
       <div ref={triggerRef} className="relative h-screen bg-[#181717] flex items-center overflow-hidden">
         <div className="flex px-[10vw] items-center">
           {projects.map((project, index) => (
-            <div key={project.id} className="project-item flex-shrink-0 w-[85vw] md:w-[70vw] h-[65vh] flex items-center justify-center mr-[5vw] md:mr-[10vw]">
+            <div key={project.id} className="project-item flex-shrink-0 w-[85vw] md:w-[70vw] h-[75vh] flex items-center justify-center mr-[5vw] md:mr-[10vw]">
               <div className="relative w-full h-full group overflow-hidden rounded-[2rem] md:rounded-[4rem] shadow-2xl">
 
                 {/* Image Container with Parallax */}
@@ -157,10 +158,10 @@ const ShowcaseSection = () => {
                 </div>
 
                 {/* Overlay / Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-90 transition-opacity duration-700" />
 
                 {/* Project Info */}
-                <div className="project-info absolute bottom-10 left-10 md:bottom-20 md:left-20 z-10">
+                <div className="project-info absolute bottom-10 left-10 md:bottom-10 md:left-20 z-10">
                   <span className="text-[#c9b8a6] text-xs md:text-sm uppercase tracking-[0.3em] mb-3 block font-medium">{project.category}</span>
                   <h3 className="text-white text-[clamp(1.8rem,5vw,4.5rem)] font-bold tracking-tight uppercase leading-none">
                     {project.title}
@@ -176,8 +177,8 @@ const ShowcaseSection = () => {
                 </div>
 
                 {/* Index Number */}
-                <div className="absolute top-10 right-10 md:top-20 md:right-20 z-10 pointer-events-none">
-                  <span className="text-white/10 text-9xl font-black italic select-none">0{index + 1}</span>
+                <div className="absolute top-10 right-10 md:top-5 md:right-15 z-10 pointer-events-none">
+                  <span className="text-white/10 text-[clamp(4rem,12vw,14rem)] font-black italic select-none">0{index + 1}</span>
                 </div>
 
                 {/* Blur Glow Effect on Hover */}

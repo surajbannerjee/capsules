@@ -21,7 +21,8 @@ const Header = () => {
             gsap.to(headerRef.current, {
                 yPercent: 0,
                 opacity: 1,
-                duration: 0.5,
+                duration: 0.6,
+                delay: 0,
                 ease: "expo.out",
                 // After initial reveal, we enable the scroll-based hide/show
                 onComplete: () => {
@@ -34,7 +35,7 @@ const Header = () => {
             const showAnim = gsap.from(headerRef.current, {
                 yPercent: -120,
                 paused: true,
-                duration: 0.3,
+                duration: 0.6,
                 ease: "power2.inOut"
             }).progress(1);
 

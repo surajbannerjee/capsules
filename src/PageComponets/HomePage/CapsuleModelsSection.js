@@ -13,130 +13,138 @@ const CapsuleModelsSection = () => {
     useEffect(() => {
         const ctx = gsap.context(() => {
 
-            // Set proper initial states
-            // We use huge Y offsets to ensure they are COMPLETELY off-screen
-            gsap.set(".stage-container-2, .stage-container-3", {
-                y: "110vh",
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "100%",
-                height: "100%",
-                padding: "2rem", // Consistent rounding margin
-                zIndex: 30
-            });
+            const mm = gsap.matchMedia();
 
-            gsap.set(".stage-container-3", { zIndex: 40 });
+            mm.add({
+                isDesktop: "(min-width: 769px)",
+                isMobile: "(max-width: 768px)"
+            }, (context) => {
+                let { isDesktop, isMobile } = context.conditions;
 
-            gsap.set(".background-one img, .background-two img, .background-three img", { scale: 1.3 });
+                // Set proper initial states
+                gsap.set(".stage-container-2, .stage-container-3", {
+                    y: isMobile ? "100vh" : "110vh",
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: "100%",
+                    padding: isMobile ? "1rem" : "2rem",
+                    zIndex: 30
+                });
 
-            // Initial state for background-one (the center one)
-            gsap.set(".background-one", {
-                width: "300px",
-                height: "180px",
-                left: "50%",
-                top: "50%",
-                xPercent: -50,
-                yPercent: -50,
-                borderRadius: "2rem",
-                position: "absolute",
-                zIndex: 20,
-                overflow: "hidden"
-            });
+                gsap.set(".stage-container-3", { zIndex: 40 });
 
-            if (window.innerWidth > 768) {
-                gsap.set(".background-one", { width: "500px", height: "300px" });
-            }
+                gsap.set(".background-one img, .background-two img, .background-three img", {
+                    scale: 1.05,
+                    objectFit: "cover"
+                });
 
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top top",
-                    end: "+=500%", // Longer sequence for smoother transitions
-                    scrub: 1.2,
-                    pin: true,
-                    anticipatePin: 1,
-                }
-            });
+                // Initial state for background-one
+                gsap.set(".background-one", {
+                    width: isMobile ? "min(320px, 85vw)" : "500px",
+                    height: isMobile ? "200px" : "300px",
+                    left: "50%",
+                    top: "50%",
+                    xPercent: -50,
+                    yPercent: -50,
+                    borderRadius: isMobile ? "1.5rem" : "2rem",
+                    position: "absolute",
+                    zIndex: 20,
+                    overflow: "hidden"
+                });
 
-            // 1. Slider Movement (Horizontal Scroll)
-            tl.to(sliderRef.current, {
-                xPercent: -50,
-                duration: 2,
-                ease: "none"
-            }, 0);
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: "top top",
+                        end: "+=500%",
+                        scrub: 1.7,
+                        pin: true,
+                        anticipatePin: 1,
+                    }
+                });
 
-            // 2. Expand First Capsule (Center Zoom)
-            tl.to(".background-one", {
-                width: "calc(100% - 4rem)",
-                height: "calc(100% - 4rem)",
-                duration: 1.5,
-                borderRadius: "4rem",
-                ease: "power2.inOut"
-            }, 0.5)
-                .to(".background-one img", {
-                    scale: 1,
+                // 1. Slider Movement
+                tl.to(sliderRef.current, {
+                    xPercent: -50,
+                    duration: 2,
+                    ease: "none"
+                }, 0);
+
+                // 2. Expand First Capsule
+                tl.to(".background-one", {
+                    width: isMobile ? "calc(100% - 1.5rem)" : "calc(100% - 2rem)",
+                    height: isMobile ? "calc(100% - 3rem)" : "calc(100% - 2rem)",
                     duration: 1.5,
-                    ease: "power2.out"
+                    borderRadius: isMobile ? "2rem" : "3rem",
+                    ease: "power2.inOut"
                 }, 0.5)
-                .to(".slider-box h3", {
-                    opacity: 0,
-                    y: -100,
-                    scale: 0.8,
-                    duration: 0.8,
-                    stagger: 0.05
-                }, 0.7)
-                .from(".background-one .text-reveal", {
-                    opacity: 0,
-                    y: 60,
-                    stagger: 0.1,
-                    duration: 1,
-                    ease: "power3.out"
-                }, "-=0.3");
+                    .to(".background-one img", {
+                        scale: 1,
+                        duration: 1.5,
+                        ease: "power2.out"
+                    }, 0.5)
+                    .to(".slider-box h3", {
+                        opacity: 0,
+                        y: -100,
+                        scale: 0.8,
+                        duration: 0.8,
+                        stagger: 0.05
+                    }, 0.7)
+                    .from(".background-one .text-reveal", {
+                        opacity: 0,
+                        y: 60,
+                        stagger: 0.1,
+                        duration: 1,
+                        ease: "power3.out"
+                    }, "-=0.3");
 
-            // 3. Stage 2 - Slide Up to Center
-            tl.to(".stage-container-2", {
-                y: 0,
-                duration: 2,
-                ease: "power3.inOut"
-            })
-                .to(".background-one", {
-                    scale: 0.8,
-                    opacity: 0,
-                    duration: 1.5
-                }, "<")
-                .to(".background-two img", {
-                    scale: 1,
-                    duration: 2
-                }, "<")
-                .from(".stage-container-2 .text-reveal", {
-                    opacity: 0,
-                    y: 60,
-                    stagger: 0.1,
-                    duration: 1
-                }, "-=0.8");
+                // 3. Stage 2 - Slide Up
+                tl.to(".stage-container-2", {
+                    y: 0,
+                    duration: 2,
+                    ease: "power3.inOut"
+                })
+                    .to(".background-one", {
+                        scale: 0.8,
+                        opacity: 0,
+                        duration: 1.5
+                    }, "<")
+                    .to(".background-two img", {
+                        scale: 1,
+                        duration: 2
+                    }, "<")
+                    .from(".stage-container-2 .text-reveal", {
+                        opacity: 0,
+                        y: 60,
+                        stagger: 0.1,
+                        duration: 1
+                    }, "-=0.8");
 
-            // 4. Stage 3 - Slide Up to Center
-            tl.to(".stage-container-3", {
-                y: 0,
-                duration: 2,
-                ease: "power3.inOut"
-            })
-                .to(".stage-container-2", {
-                    scale: 0.8,
-                    opacity: 0,
-                    duration: 1.5
-                }, "<")
-                .to(".background-three img", {
-                    scale: 1,
-                    duration: 2
-                }, "<")
-                .from(".stage-container-3 .text-reveal", {
-                    opacity: 0,
-                    y: 60,
-                    stagger: 0.1,
-                    duration: 1
-                }, "-=0.8");
+                // 4. Stage 3 - Slide Up
+                tl.to(".stage-container-3", {
+                    y: 0,
+                    duration: 2,
+                    ease: "power3.inOut"
+                })
+                    .to(".stage-container-2", {
+                        scale: 0.8,
+                        opacity: 0,
+                        duration: 1.5
+                    }, "<")
+                    .to(".background-three img", {
+                        scale: 1,
+                        duration: 2
+                    }, "<")
+                    .from(".stage-container-3 .text-reveal", {
+                        opacity: 0,
+                        y: 60,
+                        stagger: 0.1,
+                        duration: 1
+                    }, "-=0.8");
+            });
+
 
         }, sectionRef);
 
@@ -146,7 +154,7 @@ const CapsuleModelsSection = () => {
     const sliderWords = ["Capsules®", "Classic®", "Terrace®", "Desert®", "Capsules®", "Luxury®", "Modular®"];
 
     return (
-        <section ref={sectionRef} className='capsuleModelsSection relative h-screen w-full bg-[#181717] overflow-hidden flex items-center justify-center p-0'>
+        <section ref={sectionRef} className='capsuleModelsSection relative h-screen w-full bg-[#181717] overflow-hidden flex items-center justify-center p-0 mb-[10vh] md:mb-0'>
 
             {/* Interactive Slider */}
             <div className="slider absolute top-1/2 left-0 -translate-y-1/2 w-max z-10 pointer-events-none">
