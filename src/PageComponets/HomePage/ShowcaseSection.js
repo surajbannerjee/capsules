@@ -57,7 +57,7 @@ const ShowcaseSection = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: headingRef.current,
-          start: "top 80%",
+          start: "top 60%",
         }
       });
 
@@ -68,7 +68,7 @@ const ShowcaseSection = () => {
 
       // 2. Horizontal Scroll Logic
       const horizontalAnim = gsap.to(".project-item", {
-        xPercent: -110 * (projectCount - 1),
+        xPercent: -108 * (projectCount - 1),
         ease: "none",
         scrollTrigger: {
           trigger: triggerRef.current,
